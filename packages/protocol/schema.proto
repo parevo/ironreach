@@ -1,0 +1,94 @@
+syntax = "proto3";
+
+package ironreach.protocol;
+
+message Vec2 {
+  float x = 1;
+  float y = 2;
+}
+
+message JoinRequest {
+  string nickname = 1;
+  string room_id = 2;
+}
+
+message JoinAccepted {
+  string player_id = 1;
+  string room_id = 2;
+  uint32 map_width = 3;
+  uint32 map_height = 4;
+  uint32 tile_size = 5;
+}
+
+message PlayerInput {
+  float target_x = 1;
+  float target_y = 2;
+  bool split = 3;
+  uint32 seq = 4;
+}
+
+message PlayerState {
+  string id = 1;
+  string nickname = 2;
+  float x = 3;
+  float y = 4;
+  float mass = 5;
+  uint32 color = 6;
+  bool is_self = 7;
+  bool is_split = 8;
+}
+
+message TerritoryTile {
+  uint32 x = 1;
+  uint32 y = 2;
+  string owner_id = 3;
+  float strength = 4;
+}
+
+message PowerupState {
+  string id = 1;
+  uint32 kind = 2;
+  float x = 3;
+  float y = 4;
+}
+
+message WorldUpdate {
+  uint64 tick = 1;
+  repeated PlayerState players = 2;
+  repeated TerritoryTile territory = 3;
+  repeated PowerupState powerups = 4;
+  float total_mass = 5;
+  float camera_x = 6;
+  float camera_y = 7;
+}
+
+message LeaderboardEntry {
+  string player_id = 1;
+  string nickname = 2;
+  float mass = 3;
+  uint32 rank = 4;
+}
+
+message LeaderboardUpdate {
+  repeated LeaderboardEntry entries = 1;
+}
+
+message ErrorMessage {
+  string message = 1;
+}
+
+message ClientMessage {
+  oneof payload {
+    JoinRequest join = 1;
+    PlayerInput input = 2;
+  }
+}
+
+message ServerMessage {
+  oneof payload {
+    JoinAccepted join_accepted = 1;
+    WorldUpdate world_update = 2;
+    LeaderboardUpdate leaderboard = 3;
+    ErrorMessage error = 4;
+  }
+}

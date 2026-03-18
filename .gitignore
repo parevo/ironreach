@@ -1,0 +1,10 @@
+node_modules
+dist
+.turbo
+.DS_Store
+coverage
+apps/web/dist
+apps/web/.vite
+apps/gateway/bin
+apps/game-server/bin
+
